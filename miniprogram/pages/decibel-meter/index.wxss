@@ -1,0 +1,139 @@
+.meter-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24rpx;
+  background: #f2f2f7;
+  color: #111111;
+}
+
+.hero,
+.meter-card {
+  border-radius: 24rpx;
+  background: #ffffff;
+  border: 1rpx solid #e5e5ea;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.04);
+}
+
+.hero {
+  padding: 28rpx;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.kicker {
+  font-size: 22rpx;
+  color: #8e8e93;
+}
+
+.meter-title {
+  margin-top: 10rpx;
+  font-size: 46rpx;
+  line-height: 1.18;
+  font-weight: 700;
+}
+
+.status-chip {
+  flex-shrink: 0;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: #e8f8ef;
+  color: #248a3d;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.meter-card {
+  margin-top: 18rpx;
+  padding: 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dial {
+  position: relative;
+  width: 500rpx;
+  height: 500rpx;
+  border-radius: 50%;
+  background: #f2f2f7;
+}
+
+.dial-core {
+  position: absolute;
+  inset: 98rpx;
+  border-radius: 50%;
+  background: #111111;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.meter-value {
+  font-size: 92rpx;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.meter-unit {
+  margin-top: 8rpx;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.dial-arc {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+}
+
+.dial-arc-1 {
+  inset: 34rpx;
+  border-width: 18rpx;
+  border-color: rgba(10, 132, 255, 0.18);
+}
+
+.dial-arc-2 {
+  inset: 64rpx;
+  border-width: 10rpx;
+  border-color: rgba(36, 138, 61, 0.16);
+}
+
+.remark {
+  margin-top: 28rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 18rpx;
+  background: #f2f2f7;
+  text-align: center;
+  font-size: 28rpx;
+  color: #3a3a3c;
+  line-height: 1.6;
+}
+
+.secondary-button {
+  margin-top: 24rpx;
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 18rpx;
+  background: #111111;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.hint {
+  margin-top: 14rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #d70015;
+}
+
+.privacy-note {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: #8e8e93;
+}

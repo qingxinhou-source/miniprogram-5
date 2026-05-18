@@ -1,0 +1,256 @@
+<view class="teleprompter-page">
+  <view wx:if="{{mode === 'edit'}}" class="edit-shell">
+    <view class="nav-row">
+      <view>
+        <view class="nav-title">提词器</view>
+        <view class="nav-subtitle">先输入台本，再进入播放。</view>
+      </view>
+      <view class="nav-pill">离线</view>
+    </view>
+
+    <view class="group-card editor-card">
+      <textarea
+        class="script-input"
+        placeholder="在此输入或粘贴内容"
+        value="{{scriptText}}"
+        bindinput="onTextInput"
+        maxlength="-1"
+      ></textarea>
+
+      <view class="editor-meta">
+        <view class="stats-row">
+          <view class="stat-chip">字数 {{stats.chars}}</view>
+          <view class="stat-chip">句子 {{stats.sentences}}</view>
+          <view class="stat-chip">段落 {{stats.paragraphs}}</view>
+        </view>
+        <view class="editor-actions">
+          <button class="format-button" hover-class="pressed" bindtap="formatParagraphs">智能分段</button>
+          <button class="paste-button" hover-class="pressed" bindtap="pasteClipboard">粘贴</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="countdown-card">
+      <view>
+        <view class="countdown-title">启动倒计时</view>
+        <view class="countdown-subtitle">进入播放页后，第一句先对齐焦点线。</view>
+      </view>
+      <view class="countdown-options">
+        <view
+          wx:for="{{countdownOptions}}"
+          wx:key="*this"
+          class="countdown-option {{countdownSeconds === item ? 'active' : ''}}"
+          data-seconds="{{item}}"
+          bindtap="setCountdown"
+        >{{item}}s</view>
+      </view>
+    </view>
+
+    <view class="action-row">
+      <button class="secondary-button" hover-class="pressed" bindtap="saveDraft">保存台本</button>
+      <button class="primary-button" hover-class="pressed" bindtap="startPrompter">开始提词</button>
+    </view>
+
+    <view class="section-head">
+      <view class="section-title">最近使用</view>
+      <view class="section-subtitle">{{drafts.length}}/8</view>
+    </view>
+
+    <scroll-view class="draft-strip" scroll-x="true" show-scrollbar="false">
+      <view wx:if="{{!drafts.length}}" class="empty-draft">保存后会显示在这里</view>
+      <view
+        wx:for="{{drafts}}"
+        wx:key="id"
+        class="draft-card"
+        data-text="{{item.fullText}}"
+        bindtap="loadDraft"
+      >
+        <view class="draft-title">{{item.title}}</view>
+        <view class="draft-preview">{{item.preview}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:else class="play-shell {{screenMode}}">
+    <view
+      class="reader-card"
+      bindtap="onReaderTap"
+      bindtouchstart="onReaderTouchStart"
+      bindtouchmove="onReaderTouchMove"
+      bindtouchend="onReaderTouchEnd"
+      style="background: #000000;"
+    >
+      <view wx:if="{{focusLine}}" class="focus-line"></view>
+      <view class="play-topline">
+        <view class="play-state">{{countdownActive ? '倒计时' : (playing ? (paused ? '已暂停' : '播放中') : '未开始')}}</view>
+        <view class="progress">{{progressText}}</view>
+      </view>
+
+      <view class="reader-window">
+        <view class="teleprompter-track" style="transform: translate3d(0, {{scrollY}}px, 0);">
+          <view
+            class="track-text font-{{fontKey}} {{mirror ? 'mirror' : ''}}"
+            style="color: {{textColor}}; font-size: {{fontSize}}px; line-height: {{lineHeight}}px; letter-spacing: {{letterSpacing}}px;"
+          >
+            <view wx:for="{{scriptLines}}" wx:key="index" class="script-line">{{item}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!paused && !countdownActive}}" class="tap-hint">{{playing ? '轻点暂停' : '轻点开始'}}</view>
+    </view>
+
+    <button wx:if="{{!showSettings}}" class="floating-settings" hover-class="pressed" bindtap="toggleSettings">Aa</button>
+
+    <view wx:if="{{paused && !countdownActive && !showSettings}}" class="seek-panel {{screenMode}}">
+      <view class="seek-head">
+        <view class="seek-title">拖动定位</view>
+        <view class="seek-value">{{progressText}}</view>
+      </view>
+      <slider
+        min="0"
+        max="100"
+        step="1"
+        value="{{progressValue}}"
+        bindchanging="onProgressChange"
+        bindchange="onProgressChange"
+        activeColor="#ffffff"
+        backgroundColor="rgba(255,255,255,0.22)"
+        block-size="18"
+      />
+    </view>
+
+    <view wx:if="{{countdownActive}}" class="countdown-overlay">
+      <view class="countdown-number">{{countdownRemaining}}</view>
+      <view class="countdown-caption">准备开始</view>
+    </view>
+
+    <view class="dock {{screenMode}}">
+      <button class="dock-button" hover-class="pressed" bindtap="togglePlay">{{countdownActive ? '准备' : (!playing ? '开始' : (paused ? '继续' : '暂停'))}}</button>
+      <button class="dock-button ghost" hover-class="pressed" bindtap="exitPlayer">退出</button>
+    </view>
+
+    <view wx:if="{{showSettings}}" class="settings-overlay">
+      <view class="settings-sheet">
+        <view class="sheet-head">
+          <view>
+            <view class="sheet-title">提词设置</view>
+            <view class="sheet-subtitle">只保留最常用的几项</view>
+          </view>
+          <button class="sheet-close" hover-class="pressed" bindtap="toggleSettings">×</button>
+        </view>
+
+        <scroll-view class="sheet-body" scroll-y="true" show-scrollbar="false">
+          <view class="sheet-stack">
+          <view class="setting-block">
+            <view class="setting-label">方向</view>
+            <view class="segmented">
+              <view class="segment {{screenMode === 'portrait' ? 'active' : ''}}" data-mode="portrait" bindtap="setScreenMode">竖屏</view>
+              <view class="segment {{screenMode === 'landscape' ? 'active' : ''}}" data-mode="landscape" bindtap="setScreenMode">横屏</view>
+            </view>
+          </view>
+
+          <view class="switch-row">
+            <view>
+              <view class="setting-label">自动识别分段</view>
+              <view class="setting-subtitle">按自然段和标点整理台本</view>
+            </view>
+            <switch checked="{{autoParagraph}}" color="#0a84ff" bindchange="toggleAutoParagraph" />
+          </view>
+
+          <view class="setting-block">
+            <view class="setting-headline">
+              <view class="setting-label">速度</view>
+              <view class="setting-value">{{speed}}</view>
+            </view>
+            <slider min="12" max="120" step="1" value="{{speed}}" bindchanging="onSpeedChange" bindchange="onSpeedChange" activeColor="#0a84ff" />
+          </view>
+
+          <view class="setting-block">
+            <view class="setting-headline">
+              <view class="setting-label">字体</view>
+              <view class="setting-value">{{fontName}}</view>
+            </view>
+            <view class="font-grid">
+              <view
+                wx:for="{{fontOptions}}"
+                wx:key="key"
+                class="font-chip font-{{item.key}} {{fontKey === item.key ? 'active' : ''}}"
+                data-font="{{item.key}}"
+                bindtap="setFontFamily"
+              >{{item.name}}</view>
+            </view>
+          </view>
+
+          <view class="setting-block">
+            <view class="setting-headline">
+              <view class="setting-label">颜色</view>
+              <view class="setting-value">{{textColor}}</view>
+            </view>
+            <view class="color-grid">
+              <view
+                wx:for="{{colorOptions}}"
+                wx:key="value"
+                class="color-swatch {{textColor === item.value ? 'active' : ''}}"
+                style="background: {{item.value}};"
+                data-color="{{item.value}}"
+                bindtap="setTextColor"
+              >
+                <view wx:if="{{textColor === item.value}}" class="color-check">✓</view>
+              </view>
+            </view>
+          </view>
+
+          <view class="setting-block">
+            <view class="setting-headline">
+              <view class="setting-label">字号</view>
+              <view class="setting-value">{{fontSize}}</view>
+            </view>
+            <slider min="18" max="64" step="1" value="{{fontSize}}" bindchanging="onFontSizeChange" bindchange="onFontSizeChange" activeColor="#0a84ff" />
+          </view>
+
+          <view class="setting-block">
+            <view class="setting-headline">
+              <view class="setting-label">字间距</view>
+              <view class="setting-value">{{letterSpacing}}</view>
+            </view>
+            <slider min="-2" max="12" step="1" value="{{letterSpacing}}" bindchanging="onLetterSpacingChange" bindchange="onLetterSpacingChange" activeColor="#0a84ff" />
+          </view>
+
+          <view class="setting-block">
+            <view class="setting-headline">
+              <view class="setting-label">行间距</view>
+              <view class="setting-value">{{lineHeight}}</view>
+            </view>
+            <slider min="26" max="130" step="1" value="{{lineHeight}}" bindchanging="onLineHeightChange" bindchange="onLineHeightChange" activeColor="#0a84ff" />
+          </view>
+
+          <view class="switch-row">
+            <view>
+              <view class="setting-label">镜像翻转</view>
+              <view class="setting-subtitle">适合反射提词器</view>
+            </view>
+            <switch checked="{{mirror}}" color="#0a84ff" bindchange="toggleMirror" />
+          </view>
+
+          <view class="switch-row">
+            <view>
+              <view class="setting-label">循环播放</view>
+              <view class="setting-subtitle">播完自动回到开头</view>
+            </view>
+            <switch checked="{{loop}}" color="#0a84ff" bindchange="toggleLoop" />
+          </view>
+
+          <view class="switch-row">
+            <view>
+              <view class="setting-label">焦点线</view>
+              <view class="setting-subtitle">保留阅读参考线</view>
+            </view>
+            <switch checked="{{focusLine}}" color="#0a84ff" bindchange="toggleFocusLine" />
+          </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+</view>

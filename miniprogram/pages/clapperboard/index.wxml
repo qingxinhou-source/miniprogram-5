@@ -1,0 +1,85 @@
+<view class="clapperboard-page {{screenMode}} {{flash ? 'flash' : ''}}">
+  <view class="board-top">
+    <view>
+      <view class="board-title">场记板</view>
+      <view class="board-subtitle">现场声画对齐用</view>
+    </view>
+    <view class="top-controls">
+      <view class="orientation-control">
+        <view class="orientation-segment {{screenMode === 'portrait' ? 'active' : ''}}" data-mode="portrait" bindtap="setScreenMode">竖屏</view>
+        <view class="orientation-segment {{screenMode === 'landscape' ? 'active' : ''}}" data-mode="landscape" bindtap="setScreenMode">横屏</view>
+      </view>
+      <view class="sound-control">
+        <text class="sound-label">音效</text>
+        <switch checked="{{soundEnabled}}" color="#ffffff" bindchange="toggleSound" />
+      </view>
+    </view>
+  </view>
+
+  <view class="board-main">
+    <view class="board-left">
+      <view class="timestamp-panel">
+        <view class="timestamp-date">{{timestampDate}}</view>
+        <view class="timestamp-time">{{timestampTime}}</view>
+        <view class="timestamp-ms">{{timestampMs}}</view>
+        <view class="timestamp-last">击板时间 {{lastHitTime}}</view>
+      </view>
+
+      <view class="motion-card">
+        <view>
+          <view class="motion-title">动作打板</view>
+          <view class="motion-desc">{{gestureStatus}}</view>
+        </view>
+        <switch checked="{{gestureEnabled}}" color="#ffffff" bindchange="toggleGesture" />
+      </view>
+    </view>
+
+    <view class="board-right">
+      <view class="metric-row">
+        <view class="metric">
+          <button class="small-button" hover-class="pressed" bindtap="decScene">-</button>
+          <view class="metric-body">
+            <view class="metric-label">Scene</view>
+            <view class="metric-value">第 {{scene}} 场</view>
+          </view>
+          <button class="small-button" hover-class="pressed" bindtap="incScene">+</button>
+        </view>
+
+        <view class="metric">
+          <button class="small-button" hover-class="pressed" bindtap="decTake">-</button>
+          <view class="metric-body">
+            <view class="metric-label">Take</view>
+            <view class="metric-value">第 {{take}} 镜</view>
+          </view>
+          <button class="small-button" hover-class="pressed" bindtap="incTake">+</button>
+        </view>
+      </view>
+
+      <view class="sound-picker">
+        <view class="sound-picker-head">
+          <view class="sound-picker-title">击板音效</view>
+          <view class="sound-picker-value">{{soundName}}</view>
+        </view>
+        <view class="sound-options">
+          <view
+            wx:for="{{soundOptions}}"
+            wx:key="key"
+            class="sound-option {{soundKey === item.key ? 'active' : ''}}"
+            hover-class="pressed"
+            data-sound="{{item.key}}"
+            bindtap="selectSound"
+          >
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="tap-wrap">
+      <button class="tap-button" hover-class="tap-button-pressed" bindtap="tapBoard">
+        <text class="tap-label">TAP</text>
+        <text class="tap-hint">{{soundEnabled ? '打板有声' : '静音打板'}}</text>
+      </button>
+    </view>
+  </view>
+</view>

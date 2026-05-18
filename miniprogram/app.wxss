@@ -1,0 +1,115 @@
+page {
+  background: #f2f2f7;
+  color: #111111;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Text", "Microsoft YaHei", sans-serif;
+}
+
+button {
+  background: transparent;
+  border: 0;
+}
+
+button::after {
+  border: 0;
+}
+
+input,
+textarea {
+  font: inherit;
+}
+
+image {
+  display: block;
+}
+
+/* ========== 全局公共样式 ========== */
+
+/* 卡片基础样式 */
+.card {
+  border-radius: 24rpx;
+  background: #ffffff;
+  border: 1rpx solid #e5e5ea;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 主按钮样式 */
+.btn-primary {
+  height: 84rpx;
+  line-height: 84rpx;
+  border-radius: 18rpx;
+  background: #0a84ff;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 700;
+  text-align: center;
+  border: 0;
+}
+
+.btn-primary::after {
+  border: 0;
+}
+
+/* 次要按钮样式 */
+.btn-secondary {
+  height: 84rpx;
+  line-height: 84rpx;
+  border-radius: 18rpx;
+  background: #ffffff;
+  border: 1rpx solid #d1d1d6;
+  color: #111111;
+  font-size: 28rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.btn-secondary::after {
+  border: 0;
+}
+
+/* 药丸标签样式 */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.pill-blue {
+  background: #eef5ff;
+  color: #0a84ff;
+}
+
+.pill-gray {
+  background: #f2f2f7;
+  color: #8e8e93;
+}
+
+/* 统计芯片样式 */
+.stat-chip {
+  padding: 8rpx 12rpx;
+  border-radius: 999rpx;
+  background: #f2f2f7;
+  color: #3a3a3c;
+  font-size: 20rpx;
+}
+
+/* 按下状态 */
+.pressed {
+  opacity: 0.78;
+  transform: scale(0.98);
+}
+
+.pressed-scale {
+  transform: scale(0.95);
+}
+
+/* 安全区域适配 */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}

@@ -1,0 +1,57 @@
+<view class="checker-page">
+  <view class="hero">
+    <view class="kicker">字数与敏感词自查</view>
+    <view class="page-title">离线统计，离线标红</view>
+    <view class="page-subtitle">把文案贴进来，先看字数，再看敏感表达。</view>
+  </view>
+
+  <view class="input-card">
+    <textarea
+      class="checker-input"
+      placeholder="粘贴文案到这里..."
+      value="{{inputText}}"
+      bindinput="onInput"
+      maxlength="-1"
+    ></textarea>
+  </view>
+
+  <view class="stats-grid">
+    <view class="stat-item tone-blue">
+      <text class="stat-value">{{stats.total}}</text>
+      <text class="stat-label">总字数</text>
+    </view>
+    <view class="stat-item tone-green">
+      <text class="stat-value">{{stats.chinese}}</text>
+      <text class="stat-label">中文</text>
+    </view>
+    <view class="stat-item tone-amber">
+      <text class="stat-value">{{stats.english}}</text>
+      <text class="stat-label">英文</text>
+    </view>
+    <view class="stat-item tone-rose">
+      <text class="stat-value">{{stats.punctuation}}</text>
+      <text class="stat-label">标点</text>
+    </view>
+  </view>
+
+  <button class="primary-button" bindtap="detectWords">一键检测</button>
+
+  <view wx:if="{{hasChecked}}" class="preview-panel">
+    <view class="preview-header">
+      <view>
+        <view class="preview-title">检测结果</view>
+        <view class="preview-subtitle">命中的词会在下方标红。</view>
+      </view>
+      <view wx:if="{{matchedWords.length}}" class="preview-badge">命中 {{matchedWords.length}} 项</view>
+      <view wx:else class="preview-badge muted">未命中</view>
+    </view>
+
+    <view wx:if="{{matchedWords.length}}" class="match-list">
+      <view wx:for="{{matchedWords}}" wx:key="index" class="match-chip">{{item}}</view>
+    </view>
+
+    <view class="preview-text">
+      <rich-text nodes="{{previewHtml}}"></rich-text>
+    </view>
+  </view>
+</view>

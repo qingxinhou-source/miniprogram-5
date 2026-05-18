@@ -1,0 +1,444 @@
+.clapperboard-page {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  color: #ffffff;
+  box-sizing: border-box;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  overflow: hidden;
+}
+
+.clapperboard-page.flash {
+  background: #ffffff;
+  color: #000000;
+}
+
+.board-top {
+  padding-top: calc(env(safe-area-inset-top) + 12rpx);
+  padding-bottom: 4rpx;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+  flex-shrink: 0;
+}
+
+.board-title {
+  font-size: 56rpx;
+  font-weight: 700;
+}
+
+.board-subtitle {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sound-control {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 10rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-shrink: 0;
+}
+
+.orientation-control {
+  display: flex;
+  padding: 4rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.orientation-segment {
+  min-width: 70rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  border-radius: 999rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.orientation-segment.active {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 700;
+}
+
+.pressed {
+  opacity: 0.72;
+  transform: scale(0.96);
+}
+
+.tap-button-pressed {
+  transform: scale(0.985);
+  opacity: 0.94;
+}
+
+.sound-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.clapperboard-page.flash .board-subtitle {
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.metric-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.board-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.board-left,
+.board-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.timestamp-panel {
+  padding: 22rpx 18rpx 18rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.motion-card {
+  padding: 16rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14rpx;
+}
+
+.motion-title {
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.motion-desc {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.timestamp-date {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0;
+}
+
+.timestamp-time {
+  margin-top: 8rpx;
+  font-size: 72rpx;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.timestamp-ms {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.timestamp-last {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.clapperboard-page.flash .timestamp-panel {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.clapperboard-page.flash .timestamp-date,
+.clapperboard-page.flash .timestamp-ms,
+.clapperboard-page.flash .timestamp-last,
+.clapperboard-page.flash .motion-desc {
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.sound-picker {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+}
+
+.sound-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.sound-picker-title {
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.sound-picker-value {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.sound-options {
+  margin-top: 12rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.sound-option {
+  padding: 12rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.sound-option.active {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.clapperboard-page.flash .sound-picker,
+.clapperboard-page.flash .metric,
+.clapperboard-page.flash .motion-card,
+.clapperboard-page.flash .sound-option,
+.clapperboard-page.flash .sound-control,
+.clapperboard-page.flash .orientation-control {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.clapperboard-page.flash .sound-picker-title,
+.clapperboard-page.flash .sound-picker-value,
+.clapperboard-page.flash .motion-title,
+.clapperboard-page.flash .metric-value {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.metric {
+  padding: 18rpx 16rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14rpx;
+}
+
+.metric-body {
+  text-align: center;
+  flex: 1;
+}
+
+.metric-label {
+  font-size: 24rpx;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.clapperboard-page.flash .metric-label {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.metric-value {
+  margin-top: 8rpx;
+  font-size: 46rpx;
+  font-weight: 700;
+}
+
+.small-button {
+  width: 72rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.clapperboard-page.flash .small-button {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.tap-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 8rpx);
+}
+
+.tap-button {
+  width: 360rpx;
+  height: 360rpx;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 24rpx 60rpx rgba(255, 255, 255, 0.08);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.tap-label {
+  font-size: 84rpx;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.tap-hint {
+  margin-top: 18rpx;
+  font-size: 28rpx;
+  letter-spacing: 0;
+}
+
+.clapperboard-page.landscape {
+  padding: 16rpx;
+  gap: 12rpx;
+}
+
+.clapperboard-page.landscape .board-top {
+  padding-top: 0;
+  align-items: center;
+}
+
+.clapperboard-page.landscape .board-title {
+  font-size: 36rpx;
+}
+
+.clapperboard-page.landscape .board-subtitle {
+  display: none;
+}
+
+.clapperboard-page.landscape .board-main {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 14rpx;
+}
+
+.clapperboard-page.landscape .board-left {
+  width: 42%;
+  min-width: 0;
+}
+
+.clapperboard-page.landscape .board-right {
+  flex: 1;
+  min-width: 0;
+}
+
+.clapperboard-page.landscape .timestamp-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16rpx;
+}
+
+.clapperboard-page.landscape .timestamp-date {
+  font-size: 20rpx;
+}
+
+.clapperboard-page.landscape .timestamp-time {
+  font-size: 56rpx;
+}
+
+.clapperboard-page.landscape .timestamp-ms,
+.clapperboard-page.landscape .timestamp-last {
+  font-size: 20rpx;
+}
+
+.clapperboard-page.landscape .motion-card {
+  padding: 12rpx 14rpx;
+}
+
+.clapperboard-page.landscape .metric-row {
+  flex-direction: row;
+  gap: 12rpx;
+}
+
+.clapperboard-page.landscape .metric {
+  flex: 1;
+  padding: 12rpx;
+}
+
+.clapperboard-page.landscape .metric-value {
+  margin-top: 4rpx;
+  font-size: 30rpx;
+}
+
+.clapperboard-page.landscape .small-button {
+  width: 54rpx;
+  height: 54rpx;
+  line-height: 54rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+}
+
+.clapperboard-page.landscape .sound-picker {
+  margin-top: 0;
+  padding: 12rpx;
+}
+
+.clapperboard-page.landscape .sound-option {
+  padding: 10rpx 12rpx;
+  font-size: 20rpx;
+}
+
+.clapperboard-page.landscape .tap-wrap {
+  flex: 1;
+  align-items: center;
+  padding-bottom: 0;
+}
+
+.clapperboard-page.landscape .tap-button {
+  width: 260rpx;
+  height: 260rpx;
+}
+
+.clapperboard-page.landscape .tap-label {
+  font-size: 62rpx;
+}
+
+.clapperboard-page.landscape .tap-hint {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+}

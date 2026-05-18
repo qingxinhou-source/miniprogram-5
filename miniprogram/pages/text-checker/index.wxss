@@ -1,0 +1,154 @@
+.checker-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24rpx;
+  background: #f2f2f7;
+}
+
+.hero,
+.input-card,
+.preview-panel {
+  border-radius: 24rpx;
+  background: #ffffff;
+  border: 1rpx solid #e5e5ea;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.04);
+}
+
+.hero {
+  padding: 28rpx;
+}
+
+.kicker {
+  font-size: 22rpx;
+  color: #8e8e93;
+}
+
+.page-title {
+  margin-top: 10rpx;
+  font-size: 48rpx;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #111111;
+}
+
+.page-subtitle {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #8e8e93;
+}
+
+.input-card,
+.preview-panel {
+  margin-top: 18rpx;
+  padding: 20rpx;
+}
+
+.checker-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 300rpx;
+  padding: 24rpx;
+  border-radius: 18rpx;
+  border: 1rpx solid #e5e5ea;
+  background: #ffffff;
+  font-size: 28rpx;
+  line-height: 1.8;
+}
+
+.stats-grid {
+  margin-top: 18rpx;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12rpx;
+}
+
+.stat-item {
+  min-height: 126rpx;
+  padding: 18rpx 16rpx;
+  border-radius: 20rpx;
+  background: #ffffff;
+  border: 1rpx solid #e5e5ea;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stat-value {
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #111111;
+}
+
+.stat-label {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #8e8e93;
+}
+
+.primary-button {
+  margin-top: 18rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 18rpx;
+  background: #111111;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.preview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.preview-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #111111;
+}
+
+.preview-subtitle {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #8e8e93;
+}
+
+.preview-badge {
+  flex-shrink: 0;
+  padding: 8rpx 14rpx;
+  border-radius: 999rpx;
+  background: #eef5ff;
+  color: #0a84ff;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.preview-badge.muted {
+  background: #f2f2f7;
+  color: #8e8e93;
+}
+
+.match-list {
+  margin-top: 16rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.match-chip {
+  padding: 10rpx 14rpx;
+  border-radius: 999rpx;
+  background: #fff2f2;
+  color: #d70015;
+  font-size: 22rpx;
+}
+
+.preview-text {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: #333333;
+  word-break: break-word;
+}

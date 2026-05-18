@@ -1,0 +1,28 @@
+<view class="meter-page">
+  <view class="hero">
+    <view>
+      <view class="kicker">环境分贝仪</view>
+      <view class="meter-title">录制前先听一下现场</view>
+    </view>
+    <view class="status-chip">{{listening ? '监听中' : '待开始'}}</view>
+  </view>
+
+  <view class="meter-card">
+    <view class="dial">
+      <view class="dial-arc dial-arc-1" style="opacity: {{meterLevel / 100}};"></view>
+      <view class="dial-arc dial-arc-2" style="opacity: {{meterLevel / 120}};"></view>
+      <view class="dial-core">
+        <view class="meter-value">{{dB}}</view>
+        <view class="meter-unit">dB</view>
+      </view>
+    </view>
+
+    <view class="remark">{{remark}}</view>
+
+    <button class="secondary-button" bindtap="restartMeter">
+      {{listening ? '重新监听' : '开始监听'}}
+    </button>
+    <view wx:if="{{permissionDenied}}" class="hint">请打开麦克风权限后再试。</view>
+    <view class="privacy-note">仅本地读取声音强度，不保存音频。</view>
+  </view>
+</view>

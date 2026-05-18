@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-top">
+      <view class="eyebrow">Good工具箱</view>
+      <view class="status-pill">离线可用</view>
+    </view>
+    <view class="title">现场录制与文案辅助</view>
+    <view class="subtitle">提词、场记、字数自查、分贝监测，一套够用。</view>
+  </view>
+
+  <view class="grid">
+    <view
+      wx:for="{{tools}}"
+      wx:key="id"
+      class="tool-card tone-{{item.tone}} {{pressedId === item.id ? 'pressed' : ''}}"
+      data-id="{{item.id}}"
+      data-path="{{item.path}}"
+      bindtap="onToolPress"
+      bindtouchend="onToolRelease"
+      bindtouchcancel="onToolRelease"
+    >
+      <view class="card-top">
+        <view class="symbol">{{item.symbol}}</view>
+        <view class="arrow">↗</view>
+      </view>
+      <view>
+        <view class="card-title">{{item.title}}</view>
+        <view class="card-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+</view>
